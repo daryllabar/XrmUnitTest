@@ -2,7 +2,7 @@
 <package >
   <metadata>
     <id>DataverseUnitTest</id>
-    <version>3.4.0.59</version>
+    <version>3.5.0.0</version>
     <authors>Daryl LaBar</authors>
     <owners>Daryl LaBar</owners>
     <license type="expression">MIT</license>
@@ -14,7 +14,7 @@
       <frameworkAssembly assemblyName="Microsoft.CSharp" />
       <frameworkAssembly assemblyName="System.Configuration" />
     </frameworkAssemblies>
-    <releaseNotes></releaseNotes>
+    <releaseNotes>FakePluginExecutionContext now implements IPluginExecutionContext7 (and 2-6), with defaults derived from existing values (AuthenticatedUserId = UserId, EnvironmentId = OrganizationId, Pre/PostEntityImagesCollection = [Pre/PostEntityImages]).  Added PluginExecutionContextBuilder fluent methods for the new properties.  Fixed FakePluginExecutionContext.Clone assigning the cloned ParentContext to the source rather than the clone.</releaseNotes>
     <copyright>Copyright 2018</copyright>
     <tags>Dynamics CRM v9 Plugin XRM CDS Dataverse UnitTest</tags>
     <dependencies>

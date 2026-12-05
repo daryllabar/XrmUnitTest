@@ -18,6 +18,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Builders\ServiceProviderBuilderTests.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)FakeOrganizationServiceTests.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)EntityDependencyTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FakePluginExecutionContextTests.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)IdTests.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ExtensionsTests.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)NonPublicSetterTests.cs" />

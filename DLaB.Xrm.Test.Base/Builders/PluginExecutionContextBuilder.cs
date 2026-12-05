@@ -695,6 +695,138 @@ namespace DLaB.Xrm.Test.Builders
             return This;
         }
 
+        /// <summary>
+        /// Sets the IsApplicationUser value of the Context
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public TDerived IsApplicationUser(bool value)
+        {
+            Context.IsApplicationUser = value;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the IsPortalsClientCall value of the Context
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public TDerived IsPortalsClientCall(bool value)
+        {
+            Context.IsPortalsClientCall = value;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the AuthenticatedUserId of the Context.  Defaults to the UserId if not set.
+        /// </summary>
+        /// <param name="id">The authenticated user identifier.</param>
+        /// <returns></returns>
+        public TDerived WithAuthenticatedUserId(Guid id)
+        {
+            Context.AuthenticatedUserId = id;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the EnvironmentId of the Context.  Defaults to the OrganizationId if not set.
+        /// </summary>
+        /// <param name="environmentId">The environment identifier.</param>
+        /// <returns></returns>
+        public TDerived WithEnvironmentId(string environmentId)
+        {
+            Context.EnvironmentId = environmentId;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the InitiatingUserAgent of the Context.
+        /// </summary>
+        /// <param name="userAgent">The user agent.</param>
+        /// <returns></returns>
+        public TDerived WithInitiatingUserAgent(string userAgent)
+        {
+            Context.InitiatingUserAgent = userAgent;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the InitiatingUserApplicationId of the Context.
+        /// </summary>
+        /// <param name="id">The application identifier.</param>
+        /// <returns></returns>
+        public TDerived WithInitiatingUserApplicationId(Guid id)
+        {
+            Context.InitiatingUserApplicationId = id;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the InitiatingUserAzureActiveDirectoryObjectId of the Context.
+        /// </summary>
+        /// <param name="id">The Azure Active Directory object identifier.</param>
+        /// <returns></returns>
+        public TDerived WithInitiatingUserAzureActiveDirectoryObjectId(Guid id)
+        {
+            Context.InitiatingUserAzureActiveDirectoryObjectId = id;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the PortalsContactId of the Context.
+        /// </summary>
+        /// <param name="id">The portals contact identifier.</param>
+        /// <returns></returns>
+        public TDerived WithPortalsContactId(Guid id)
+        {
+            Context.PortalsContactId = id;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the PostEntityImagesCollection of the Context.  Defaults to an array containing the PostEntityImages if not set.
+        /// </summary>
+        /// <param name="images">The image collections.</param>
+        /// <returns></returns>
+        public TDerived WithPostEntityImagesCollection(params EntityImageCollection[] images)
+        {
+            Context.PostEntityImagesCollection = images;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the PreEntityImagesCollection of the Context.  Defaults to an array containing the PreEntityImages if not set.
+        /// </summary>
+        /// <param name="images">The image collections.</param>
+        /// <returns></returns>
+        public TDerived WithPreEntityImagesCollection(params EntityImageCollection[] images)
+        {
+            Context.PreEntityImagesCollection = images;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the TenantId of the Context.
+        /// </summary>
+        /// <param name="id">The tenant identifier.</param>
+        /// <returns></returns>
+        public TDerived WithTenantId(Guid id)
+        {
+            Context.TenantId = id;
+            return This;
+        }
+
+        /// <summary>
+        /// Sets the UserAzureActiveDirectoryObjectId of the Context.
+        /// </summary>
+        /// <param name="id">The Azure Active Directory object identifier.</param>
+        /// <returns></returns>
+        public TDerived WithUserAzureActiveDirectoryObjectId(Guid id)
+        {
+            Context.UserAzureActiveDirectoryObjectId = id;
+            return This;
+        }
+
         #endregion Fluent Methods
 
         /// <summary>

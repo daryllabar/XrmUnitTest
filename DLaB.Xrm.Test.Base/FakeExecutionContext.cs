@@ -189,6 +189,58 @@ namespace DLaB.Xrm.Test
         /// The operation created on.
         /// </value>
         public DateTime OperationCreatedOn { get; set; }
+        /// <summary>
+        /// Gets or sets the Azure Active Directory object identifier of the user.
+        /// </summary>
+        public Guid UserAzureActiveDirectoryObjectId { get; set; }
+        /// <summary>
+        /// Gets or sets the Azure Active Directory object identifier of the initiating user.
+        /// </summary>
+        public Guid InitiatingUserAzureActiveDirectoryObjectId { get; set; }
+        /// <summary>
+        /// Gets or sets the application identifier of the initiating user.
+        /// </summary>
+        public Guid InitiatingUserApplicationId { get; set; }
+        /// <summary>
+        /// Gets or sets the portals contact identifier.
+        /// </summary>
+        public Guid PortalsContactId { get; set; }
+        /// <summary>
+        /// Gets or sets a value indicating whether the call originated from a portals client.
+        /// </summary>
+        public bool IsPortalsClientCall { get; set; }
+
+        private Guid? _authenticatedUserId;
+        /// <summary>
+        /// Gets or sets the authenticated user identifier.  Defaults to the UserId if not set.
+        /// </summary>
+        public Guid AuthenticatedUserId
+        {
+            get => _authenticatedUserId ?? UserId;
+            set => _authenticatedUserId = value;
+        }
+        /// <summary>
+        /// Gets or sets the user agent of the initiating user.
+        /// </summary>
+        public string InitiatingUserAgent { get; set; } = string.Empty;
+
+        private string? _environmentId;
+        /// <summary>
+        /// Gets or sets the environment identifier.  Defaults to the OrganizationId if not set.
+        /// </summary>
+        public string EnvironmentId
+        {
+            get => _environmentId ?? OrganizationId.ToString();
+            set => _environmentId = value;
+        }
+        /// <summary>
+        /// Gets or sets the tenant identifier.
+        /// </summary>
+        public Guid TenantId { get; set; }
+        /// <summary>
+        /// Gets or sets a value indicating whether the user is an application user.
+        /// </summary>
+        public bool IsApplicationUser { get; set; }
 
         private string DebugInfo => $"Message: {MessageName}, Entity: {PrimaryEntityName}, Depth: {Depth}";
 

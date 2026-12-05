@@ -14,7 +14,7 @@ namespace DLaB.Xrm.Test
     /// 
     /// </summary>
     [DebuggerDisplay("{DebugInfo}")]
-    public class FakePluginExecutionContext : FakeExecutionContext, IPluginExecutionContext, IServiceFaked<IPluginExecutionContext>, IFakeService, ICloneable
+    public class FakePluginExecutionContext : FakeExecutionContext, IPluginExecutionContext7, IServiceFaked<IPluginExecutionContext>, IFakeService, ICloneable
     {
         /// <summary>
         /// Gets or sets the stage.
@@ -30,6 +30,33 @@ namespace DLaB.Xrm.Test
         /// The parent context.
         /// </value>
         public IPluginExecutionContext? ParentContext { get; set; }
+
+        /// <summary>
+        /// Gets the parent context as an IPluginExecutionContext7, wrapping it if it doesn't already implement the interface.
+        /// </summary>
+        public IPluginExecutionContext7? ParentContextLatest => ParentContext == null
+            ? null
+            : ParentContext as IPluginExecutionContext7 ?? new PluginExecutionContextLatestWrapper(ParentContext);
+
+        private EntityImageCollection[]? _preEntityImagesCollection;
+        /// <summary>
+        /// Gets or sets the pre entity images collection.  Defaults to an array containing the PreEntityImages if not set.
+        /// </summary>
+        public EntityImageCollection[] PreEntityImagesCollection
+        {
+            get => _preEntityImagesCollection ?? [PreEntityImages];
+            set => _preEntityImagesCollection = value;
+        }
+
+        private EntityImageCollection[]? _postEntityImagesCollection;
+        /// <summary>
+        /// Gets or sets the post entity images collection.  Defaults to an array containing the PostEntityImages if not set.
+        /// </summary>
+        public EntityImageCollection[] PostEntityImagesCollection
+        {
+            get => _postEntityImagesCollection ?? [PostEntityImages];
+            set => _postEntityImagesCollection = value;
+        }
 
         private string DebugInfo => $"Message: {MessageName}, Entity: {PrimaryEntityName}, Stage: {Stage}, Depth: {Depth}, ParentContexts {this.GetParentContexts().Count()}";
 
@@ -54,11 +81,23 @@ namespace DLaB.Xrm.Test
         {
             var clone = (FakePluginExecutionContext) MemberwiseClone();
             CloneReferenceValues(clone);
+            clone._preEntityImagesCollection = CloneImagesCollection(_preEntityImagesCollection);
+            clone._postEntityImagesCollection = CloneImagesCollection(_postEntityImagesCollection);
             if (ParentContext is ICloneable parent)
             {
-                ParentContext = (IPluginExecutionContext)parent.Clone();
+                clone.ParentContext = (IPluginExecutionContext)parent.Clone();
             }
             return clone;
+        }
+
+        private static EntityImageCollection[]? CloneImagesCollection(EntityImageCollection[]? source)
+        {
+            return source?.Select(images =>
+            {
+                var copy = new EntityImageCollection();
+                copy.AddRange(images);
+                return copy;
+            }).ToArray();
         }
 
         object ICloneable.Clone()
