@@ -39,6 +39,24 @@ namespace DLaB.Xrm.Test.Tests.Builders
         }
 
         [TestMethod]
+        public void ServiceProviderBuilder_WithContext_Should_RegisterPluginExecutionContext2AsSameInstance()
+        {
+            var context = new FakePluginExecutionContext();
+            var provider = new ServiceProviderBuilder(null, null).WithContext(context).Build();
+
+            var context1 = provider.GetService(typeof(IPluginExecutionContext));
+            var context2 = provider.GetService(typeof(IPluginExecutionContext2));
+
+            Assert.IsNotNull(context2);
+            Assert.IsInstanceOfType(context2, typeof(IPluginExecutionContext2));
+            Assert.AreSame(context1, provider.GetService(typeof(IPluginExecutionContext3)));
+            Assert.AreSame(context1, provider.GetService(typeof(IPluginExecutionContext4)));
+            Assert.AreSame(context1, provider.GetService(typeof(IPluginExecutionContext5)));
+            Assert.AreSame(context1, provider.GetService(typeof(IPluginExecutionContext6)));
+            Assert.AreSame(context1, provider.GetService(typeof(IPluginExecutionContext7)));
+        }
+
+        [TestMethod]
         public void ServiceProviderBuilder_WithUserSpecificServices_Should_ReturnMatchingService()
         {
             TestInitializer.InitializeTestSettings();

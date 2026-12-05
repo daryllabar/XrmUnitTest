@@ -84,11 +84,17 @@ namespace DLaB.Xrm.Test
         {
             var clone = (FakeServiceProvider)MemberwiseClone();
             clone.ServicesByType = new Dictionary<Type, object>();
+            var clonesByOriginal = new Dictionary<object, object>(ReferenceComparer.Instance);
             foreach (var value in ServicesByType)
             {
                 if (value.Value is ICloneable cloneableService && !TypesToSkipCloning.Contains(value.Key))
                 {
-                    clone.ServicesByType[value.Key] = cloneableService.Clone();
+                    if (!clonesByOriginal.TryGetValue(value.Value, out var cloned))
+                    {
+                        cloned = cloneableService.Clone();
+                        clonesByOriginal[value.Value] = cloned;
+                    }
+                    clone.ServicesByType[value.Key] = cloned;
                 }
                 else
                 {
@@ -102,6 +108,15 @@ namespace DLaB.Xrm.Test
         object ICloneable.Clone()
         {
             return Clone();
+        }
+
+        private sealed class ReferenceComparer : IEqualityComparer<object>
+        {
+            public static readonly ReferenceComparer Instance = new ReferenceComparer();
+
+            public new bool Equals(object? x, object? y) => ReferenceEquals(x, y);
+
+            public int GetHashCode(object obj) => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(obj);
         }
 
         #endregion Clone
