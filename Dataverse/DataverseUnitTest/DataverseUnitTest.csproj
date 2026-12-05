@@ -6,10 +6,10 @@
     <AssemblyOriginatorKeyFile>DataverseUnitTest.snk</AssemblyOriginatorKeyFile>
 	  <DebugType>portable</DebugType>
     <DelaySign>false</DelaySign>
-    <Version>3.5.0.3</Version>
+    <Version>3.5.0.4</Version>
     <PackageReleaseNotes></PackageReleaseNotes>
-    <AssemblyVersion>3.5.0.3</AssemblyVersion>
-    <FileVersion>3.5.0.3</FileVersion>
+    <AssemblyVersion>3.5.0.4</AssemblyVersion>
+    <FileVersion>3.5.0.4</FileVersion>
 	  <LangVersion>latest</LangVersion>
 	  <Nullable>enable</Nullable>
   </PropertyGroup>
