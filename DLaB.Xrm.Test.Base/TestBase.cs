@@ -57,14 +57,16 @@ namespace DLaB.Xrm.Test
         /// </summary>
         /// <param name="organizationName">Name of the organization.</param>
         /// <param name="impersonationUserId">The impersonation user identifier.</param>
+        /// <param name="localSettings">Optional settings used when <see cref="UseLocalCrmDatabase"/> is true.  Any null DatabaseName, UserId, UserOnBehalfOfId, or BusinessUnitId values will be defaulted via <see cref="GetLocalCrmDatabaseOptionalSettings"/>.</param>
         /// <returns></returns>
         public static IClientSideOrganizationService GetOrganizationService(string? organizationName = null,
-            Guid impersonationUserId = new ())
+            Guid impersonationUserId = new (),
+            LocalCrmDatabaseOptionalSettings? localSettings = null)
         {
             LoadUserUnitTestSettings();
             if (UseLocalCrmDatabase)
             {
-                return GetLocalCrmDatabaseOrganizationService(organizationName ?? OrgName, impersonationUserId);
+                return GetLocalCrmDatabaseOrganizationService(organizationName ?? OrgName, impersonationUserId, localSettings);
             }
             else
             {
@@ -77,13 +79,47 @@ namespace DLaB.Xrm.Test
             }
         }
 
-        private static IClientSideOrganizationService GetLocalCrmDatabaseOrganizationService(string organizationName, Guid impersonationUserId)
+        private static IClientSideOrganizationService GetLocalCrmDatabaseOrganizationService(string organizationName, Guid impersonationUserId, LocalCrmDatabaseOptionalSettings? localSettings)
         {
+            var defaults = GetLocalCrmDatabaseOptionalSettings(organizationName, impersonationUserId);
+            if (localSettings == null)
+            {
+                localSettings = defaults;
+            }
+            else
+            {
+                localSettings.DatabaseName ??= defaults.DatabaseName;
+                localSettings.UserId ??= defaults.UserId;
+                localSettings.UserOnBehalfOfId ??= defaults.UserOnBehalfOfId;
+                localSettings.BusinessUnitId ??= defaults.BusinessUnitId;
+            }
+            return new LocalCrmDatabaseOrganizationService(GetConfiguredLocalDatabaseInfo(localSettings));
+        }
+
+        /// <summary>
+        /// Returns the default Local Crm Database Optional Settings used by <see cref="GetOrganizationService"/>.
+        /// The DatabaseName defaults to a key unique to the currently executing unit test method and organization name.
+        /// </summary>
+        /// <param name="organizationName">Name of the organization.  Defaults to <see cref="OrgName"/>.</param>
+        /// <param name="impersonationUserId">The impersonation user identifier.</param>
+        /// <returns></returns>
+        public static LocalCrmDatabaseOptionalSettings GetLocalCrmDatabaseOptionalSettings(string? organizationName = null, Guid impersonationUserId = new ())
+        {
+            if (organizationName == null)
+            {
+                LoadUserUnitTestSettings();
+                organizationName = OrgName;
+            }
             // Create a unique Database for each Unit Test by looking up the first method in the stack trace that has a TestMethodAttribute,
             // and using it's method handle, combined with the OrganizationName, as a unique Key
             var method = GetUnitTestMethod() ?? MethodBase.GetCurrentMethod();
-            var databaseKey = $"UnitTest {method?.Name ?? "NULL"}:{organizationName}:{method?.MethodHandle.Value}";
-            return new LocalCrmDatabaseOrganizationService(GetConfiguredLocalDatabaseInfo(databaseKey, impersonationUserId));
+            return new LocalCrmDatabaseOptionalSettings
+            {
+                DatabaseName = $"UnitTest {method?.Name ?? "NULL"}:{organizationName}:{method?.MethodHandle.Value}",
+                UserId = Guid.NewGuid(),
+                UserOnBehalfOfId = impersonationUserId,
+                BusinessUnitId = Guid.NewGuid()
+            };
         }
 
         /// <summary>
@@ -95,6 +131,16 @@ namespace DLaB.Xrm.Test
         public static LocalCrmDatabaseInfo GetConfiguredLocalDatabaseInfo(string databaseKey, Guid impersonationUserId)
         {
             return LocalCrmDatabaseInfo.Create(TestSettings.EarlyBound.Assembly, TestSettings.EarlyBound.Namespace, databaseKey, Guid.NewGuid(), impersonationUserId, Guid.NewGuid());
+        }
+
+        /// <summary>
+        /// Returns a local Crm Database Info from the TestSettings, using the given optional settings.
+        /// </summary>
+        /// <param name="settings">The optional settings.</param>
+        /// <returns></returns>
+        public static LocalCrmDatabaseInfo GetConfiguredLocalDatabaseInfo(LocalCrmDatabaseOptionalSettings settings)
+        {
+            return LocalCrmDatabaseInfo.Create(TestSettings.EarlyBound.Assembly, TestSettings.EarlyBound.Namespace, settings);
         }
 
         private static MethodBase? GetUnitTestMethod()
